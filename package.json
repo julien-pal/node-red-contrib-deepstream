@@ -3,11 +3,11 @@
 	"version": "1.1.26",
 	"description": "Deepstream Client for NodeRed",
 	"main": "deepstream.js",
-	"node-red" : {
-        "nodes": {
-            "deepstream": "deepstream.js"
-        }
-    },
+	"node-red": {
+		"nodes": {
+			"deepstream": "deepstream.js"
+		}
+	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/julien-pal/node-red-contrib-deepstream.git"
@@ -17,7 +17,7 @@
 		"deepstream"
 	],
 	"dependencies": {
-		"deepstream.io-client-js": "2.1.1"
+		"@deepstream/client": "^7.1.0"
 	},
 	"author": "Julien Pal",
 	"license": "ISC"
