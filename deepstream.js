@@ -1,6 +1,6 @@
 module.exports = function(RED) {
     "use strict";
-    var DeepstreamClient = require('deepstream.io-client-js');
+    var DeepstreamClient = require('@deepstream/client');
     var querystring = require('querystring');
 
     function DeepstreamServerNode(config) {
@@ -23,17 +23,24 @@ module.exports = function(RED) {
         }
     });
 
+	// this is usually the end of nodes
 	function createDSClient(node, config, callback) {
 		try {
 			if (!node.client) {
 				node.server = config.server;
 				node.topic = config.topic;				
-				node.serverConfig = RED.nodes.getNode(node.server);					
-				
+				node.serverConfig = RED.nodes.getNode(node.server);	
+
+				if (!node.serverConfig) {
+					node.status({fill:"red",shape:"dot",text: "missing server configuration"});
+					return;
+				}
+
 				var dsServer = node.serverConfig.server;
 				if ( node.serverConfig.port ) {
 					dsServer += ':' + node.serverConfig.port
 				}
+				console.log("got port");
 				
 				var options = {};
 				if ( node.serverConfig.rpcAckTimeout ) {
@@ -47,7 +54,7 @@ module.exports = function(RED) {
 				if ( node.serverConfig.subscriptionTimeout ) {
 					options.rpcAckTimeout = node.serverConfig.subscriptionTimeout;
 				}
-				
+				console.log("skiped ifs");
 				node.client = new DeepstreamClient(dsServer, options);	
 				
 				node.client.on("error", function(error) {
@@ -62,7 +69,8 @@ module.exports = function(RED) {
 					console.log('Reconnection in 5 secondes'); 
 					setTimeout(createDSClient, 5000, node, config, callback);
 				});			
-				deepstreamLogin(node, callback);				
+				deepstreamLogin(node, callback);	
+				console.log("creating client ended");			
 			} else {
 				if (node.client.getConnectionState() !== 'OPEN') {
 					deepstreamLogin(node, callback);

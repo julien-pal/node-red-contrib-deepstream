@@ -3,6 +3,9 @@
 	"version": "1.1.26",
 	"description": "Deepstream Client for NodeRed",
 	"main": "deepstream.js",
+	"scripts": {
+		"test": "mocha \"test/**/*_spec.js\""
+	},
 	"node-red": {
 		"nodes": {
 			"deepstream": "deepstream.js"
@@ -20,5 +23,10 @@
 		"@deepstream/client": "^7.1.0"
 	},
 	"author": "Julien Pal",
-	"license": "ISC"
+	"license": "ISC",
+	"devDependencies": {
+		"mocha": "^11.8.0",
+		"node-red": "^5.0.4",
+		"node-red-node-test-helper": "^0.3.6"
+	}
 }
