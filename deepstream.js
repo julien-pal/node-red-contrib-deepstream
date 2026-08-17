@@ -1,6 +1,6 @@
 module.exports = function(RED) {
     "use strict";
-    var DeepstreamClient = require('@deepstream/client');
+    const { DeepstreamClient } = require('@deepstream/client');
     var querystring = require('querystring');
 
     function DeepstreamServerNode(config) {
@@ -12,8 +12,6 @@ module.exports = function(RED) {
         this.username = this.credentials.user;
         this.password = this.credentials.password;
 		this.subscriptionTimeout = config.subscriptionTimeout || 500;
-		this.rpcAckTimeout = config.rpcAckTimeout || 6000;
-		this.rpcResponseTimeout = config.rpcResponseTimeout || 10000;
     }
 	
     RED.nodes.registerType("deepstream-server", DeepstreamServerNode,{
@@ -42,17 +40,9 @@ module.exports = function(RED) {
 				}
 				console.log("got port");
 				
-				var options = {};
-				if ( node.serverConfig.rpcAckTimeout ) {
-					options.rpcAckTimeout = node.serverConfig.rpcAckTimeout;
-				}
-				
-				if ( node.serverConfig.rpcResponseTimeout ) {
-					options.rpcAckTimeout = node.serverConfig.rpcResponseTimeout;
-				}
-				
+				var options = {};			
 				if ( node.serverConfig.subscriptionTimeout ) {
-					options.rpcAckTimeout = node.serverConfig.subscriptionTimeout;
+					options.subscriptionTimeout = node.serverConfig.subscriptionTimeout;
 				}
 				console.log("skiped ifs");
 				node.client = new DeepstreamClient(dsServer, options);	
@@ -272,9 +262,9 @@ module.exports = function(RED) {
 				try {					
 					var record = client.record.getRecord(config.recordPath);					
 					if (config.path) {
-						record.set(config.path, msg.payload);
+						record.set(config.path, msg);
 					} else {
-						record.set(msg.payload);
+						record.set(msg);
 					}	
 					node.status({});
 				} catch(err) {
